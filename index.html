@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Music 3 · GPUFree 音乐工作室</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+        ><b>Music 3</b><span class="sub">/　GPUFree</span>
+      </div>
+      <span id="live" role="status">连接中</span>
+    </header>
+    <main>
+      <section>
+        <div class="bar">
+          <h1>歌曲创作</h1>
+          <select id="examples" aria-label="载入示例">
+            <option value="">载入示例</option>
+          </select>
+        </div>
+        <form id="create">
+          <label
+            >歌曲名称<input
+              id="title"
+              maxlength="80"
+              required
+              placeholder="给这首歌起个名字"
+          /></label>
+          <label
+            >音乐风格<textarea
+              id="style"
+              maxlength="3500"
+              required
+              placeholder="曲风、节奏、人声、编曲，比如 88 BPM 的华语流行，女中音，原声吉他伴奏"
+            ></textarea>
+          </label>
+          <div>
+            <div class="labels">
+              <label for="lyrics">歌词</label
+              ><button type="button" data-tag="Verse">＋ 主歌</button
+              ><button type="button" data-tag="Chorus">＋ 副歌</button
+              ><button type="button" data-tag="Bridge">＋ 桥段</button
+              ><label class="switch"
+                >纯音乐<input type="checkbox" id="inst"
+              /></label>
+            </div>
+            <textarea
+              id="lyrics"
+              maxlength="6500"
+              required
+              placeholder="按段填写歌词，可使用 [Verse]、[Chorus] 等标记"
+            ></textarea>
+          </div>
+          <div class="params">
+            <label
+              >时长上限（秒）<input
+                type="number"
+                id="seconds"
+                value="45"
+                min="5"
+                max="300"
+                required /></label
+            ><label
+              >种子<input
+                inputmode="numeric"
+                id="seed"
+                pattern="[0-9]{1,16}"
+                placeholder="随机"
+                title="留空为随机，填入整数以复用种子" /></label
+            ><label
+              >版本<select id="count">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select></label
+            >
+          </div>
+          <button id="make" disabled>
+            <span class="mark" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+            ><span>生成音乐</span>
+          </button>
+        </form>
+        <div id="notice" role="status"></div>
+      </section>
+      <section id="library">
+        <h2>我的作品 <span id="n"></span></h2>
+        <article hidden id="deck">
+          <div class="vinyl"></div>
+          <div class="playbody">
+            <h3 id="now"></h3>
+            <div id="details"></div>
+            <div
+              id="wave"
+              tabindex="0"
+              role="slider"
+              aria-label="播放位置"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            ></div>
+            <div class="time">
+              <span id="current">00:00</span><span id="total"></span>
+            </div>
+            <div class="controls">
+              <button id="play" aria-label="播放">▶</button
+              ><a id="download" download
+                ><svg viewBox="0 0 24 24">
+                  <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5" /></svg
+                >下载 MP3</a
+              ><button id="reuse">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="8" width="13" height="13" rx="2" />
+                  <path d="M8 5V3h13v13h-2" /></svg
+                >复用参数
+              </button>
+            </div>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+        </article>
+        <div id="list"></div>
+        <p class="note">
+          作品保存在服务器，按浏览器区分，清除网站数据或更换设备后将无法从这里找回。请及时下载。
+        </p>
+      </section>
+    </main>
+    <footer>
+      由 MiniMax-Music3 生成 · 请使用有权使用的歌词和素材，发布时标明 AI
+      生成。<a
+        href="https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE"
+        target="_blank"
+        rel="noopener"
+        >模型许可 ↗</a
+      >
+    </footer>
+  </body>
+</html>
